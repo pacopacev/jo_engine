@@ -27,6 +27,10 @@ class Log:
 
             handler.setFormatter(formatter)
             self.logger.addHandler(handler)
+            
+            console = logging.StreamHandler()
+            console.setFormatter(formatter)
+            self.logger.addHandler(console)
 
     def info(self, message):
         self.logger.info(message)
