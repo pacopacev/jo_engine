@@ -5,8 +5,7 @@ from pathlib import Path
 from datetime import datetime
 # from utils import log, get_connection, safe_int, safe_datetime, safe_str, safe_bool, safe_float
 from globalModel import GlobalModel
-
-# global_model = GlobalModel()
+from logger import log
 
 
 
@@ -37,6 +36,7 @@ def import_full_production_data(excel_file, target_batch_id=None, start_row=None
             # df.loc[df['ma_number'] == 'MA123']   # filter by condition
         model.log(f"✅ Loaded {len(df)} rows from Excel")
     except Exception as e:
+        log.error(f"Error reading Excel: {e}")
         model.log(f"Error reading Excel: {e}", "ERROR")
         model.close_connection()
         return False
