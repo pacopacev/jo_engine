@@ -117,6 +117,8 @@ def create_job_orders_from_batch(excel_file, target_batch_id=None):
             
             quantity = global_model.safe_int(row.get('qty', 1), 0)
             
+            # print(quantity)
+            
             if not batch_id:
                 continue
             

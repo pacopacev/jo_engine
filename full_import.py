@@ -93,15 +93,15 @@ def import_full_production_data(excel_file, target_batch_id=None, start_row=None
 
             if price_offer_num:
                 model.log(f"Inserting price offer: {price_offer_num}")
-                created_by = 'import batch'
+                created_by = 'full_import_script'
                 cursor.execute("""
-                    INSERT INTO price_offers (price_offer_num, created_at, updated_at, created_by, batch_id)
-                    VALUES (%s, NOW(), NOW(), %s, %s)
+                    INSERT INTO price_offers (price_offer_num, created_at, updated_at, created_by)
+                    VALUES (%s, NOW(), NOW(), %s)
                     ON CONFLICT (price_offer_num) DO UPDATE SET
                         updated_at = NOW(),
                         created_by = EXCLUDED.created_by
                     RETURNING id
-                """, (price_offer_num, created_by, batch_id))
+                """, (price_offer_num, created_by))
                 price_offer_id = cursor.fetchone()['id']
                 model.log(f"   ✅ Price offer {price_offer_num} processed with id {price_offer_id}")
             
