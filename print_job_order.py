@@ -471,6 +471,7 @@ def print_job_orders_excel(target_batch_id=None):
     pythoncom.CoInitialize()          # needed if called from a non-main thread
     excel = None
     all_ok = True
+    rest_counter = 0
     try:
         excel = win32com.client.DispatchEx("Excel.Application")
         excel.Visible = False
@@ -484,6 +485,10 @@ def print_job_orders_excel(target_batch_id=None):
                 workbook = excel.Workbooks.Open(str(file), ReadOnly=True)
              
                 workbook.PrintOut()
+                rest_counter += 1
+                if rest_counter % 10 == 0:
+                    global_model.log("   ⏸️ Resting for 15 seconds to avoid printer overload...")
+                    time.sleep(15)  # Rest for 15 seconds after every 10 prints
                 stats["printed"] += 1
                 
                 time.sleep(1)  # Wait for a second to ensure the print job is sent
